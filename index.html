@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <!-- Logo mark (traced from the original logo), reused below with <use href="#ge-mark"> -->
@@ -82,7 +82,7 @@
             <a href="#contact" class="btn btn--link">Drop us a line</a>
           </div>
         </div>
-        <div class="hero__visual reveal" data-fabric="ivory">
+        <div class="hero__visual reveal" data-fabric="olive">
           <!-- Drawn interior vignette in the brand colours. Interactive: the swatches re-upholster
                the sofa, and the lamp switches the light on and off. -->
           <figure class="hero__arch">
@@ -100,6 +100,10 @@
                   <stop offset="0" stop-color="#f5f2ed" stop-opacity="0.85" />
                   <stop offset="1" stop-color="#f5f2ed" stop-opacity="0" />
                 </linearGradient>
+                <radialGradient id="sofaSheen" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity="0.38" />
+                  <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+                </radialGradient>
               </defs>
               <rect width="400" height="500" fill="url(#roomWall)" />
               <rect y="396" width="400" height="104" fill="#beb5af" fill-opacity="0.45" />
@@ -107,14 +111,21 @@
               <!-- arched niche -->
               <path d="M140 350V222a70 70 0 0 1 140 0v128z" fill="#f5f2ed" stroke="#404540" stroke-width="1.5" />
               <path d="M153 350V223a57 57 0 0 1 114 0v127" fill="none" stroke="#beb5af" stroke-width="1.2" />
+              <!-- an artwork in the niche -->
+              <rect x="184" y="230" width="52" height="66" rx="2" fill="#f5f2ed" stroke="#404540" stroke-width="1.2" />
+              <path d="M196 288v-22a14 14 0 0 1 28 0v22z" fill="#bf7650" />
+              <circle cx="223" cy="246" r="6" fill="#a8b391" />
+              <path d="M190 290h40" stroke="#a07f5a" stroke-width="1.2" />
               <!-- soft glow on the wall while the lamp is on -->
-              <g class="lamp-light"><ellipse cx="122" cy="252" rx="74" ry="96" fill="url(#roomGlow)" /></g>
+              <g class="lamp-light"><ellipse class="lamp-glow" cx="122" cy="252" rx="74" ry="96" fill="url(#roomGlow)" /></g>
               <!-- rug -->
               <ellipse cx="210" cy="452" rx="176" ry="30" fill="#beb5af" fill-opacity="0.75" />
+              <ellipse cx="210" cy="452" rx="164" ry="26" fill="none" stroke="#bf7650" stroke-opacity="0.6" stroke-width="2" />
               <ellipse cx="210" cy="452" rx="150" ry="22" fill="none" stroke="#f5f2ed" stroke-width="1.2" />
               <!-- sofa (fabric colours come from CSS, set by the swatches) -->
               <ellipse cx="210" cy="402" rx="128" ry="6" fill="#404540" fill-opacity="0.14" />
               <path class="sofa" d="M110 358v-34q0-22 22-22h156q22 0 22 22v34z" fill="#f5f2ed" stroke="#404540" stroke-width="1.5" />
+              <ellipse class="sofa-sheen" cx="206" cy="314" rx="82" ry="8" fill="url(#sofaSheen)" />
               <rect class="sofa" x="88" y="326" width="40" height="70" rx="20" fill="#f5f2ed" stroke="#404540" stroke-width="1.5" />
               <rect class="sofa" x="292" y="326" width="40" height="70" rx="20" fill="#f5f2ed" stroke="#404540" stroke-width="1.5" />
               <rect class="sofa" x="116" y="348" width="188" height="40" rx="14" fill="#f5f2ed" stroke="#404540" stroke-width="1.5" />
@@ -127,20 +138,26 @@
               <ellipse cx="364" cy="358" rx="26" ry="6" fill="#404540" />
               <rect x="361" y="358" width="6" height="36" fill="#404540" />
               <ellipse cx="364" cy="395" rx="14" ry="3.5" fill="#404540" />
-              <path d="M356 356q-3-22 5-28v-12h6v12q8 6 5 28z" fill="#beb5af" stroke="#404540" stroke-width="1.2" />
-              <g fill="none" stroke="#404540" stroke-width="1.2" stroke-linecap="round">
-                <path d="M364 316q-6-28-20-50" />
-                <path d="M364 316q4-32 20-56" />
-                <path d="M364 316q-1-24-3-46" />
+              <g class="sway">
+                <g fill="none" stroke="#4f5a3b" stroke-width="1.2" stroke-linecap="round">
+                  <path d="M364 316q-6-28-20-50" />
+                  <path d="M364 316q4-32 20-56" />
+                  <path d="M364 316q-1-24-3-46" />
+                </g>
+                <g fill="#7f8c5e">
+                  <ellipse cx="352" cy="282" rx="5.5" ry="2.2" transform="rotate(-55 352 282)" />
+                  <ellipse cx="371" cy="282" rx="5.5" ry="2.2" transform="rotate(60 371 282)" />
+                  <ellipse cx="362" cy="290" rx="5" ry="2" transform="rotate(-80 362 290)" />
+                  <ellipse cx="344" cy="262" rx="4.6" ry="1.9" transform="rotate(-20 344 262)" />
+                </g>
+                <g fill="#a8b391">
+                  <ellipse cx="346" cy="270" rx="5" ry="2" transform="rotate(-35 346 270)" />
+                  <ellipse cx="379" cy="266" rx="5" ry="2" transform="rotate(40 379 266)" />
+                  <ellipse cx="361" cy="275" rx="4.5" ry="1.9" transform="rotate(80 361 275)" />
+                  <ellipse cx="383" cy="258" rx="4.6" ry="1.9" transform="rotate(25 383 258)" />
+                </g>
               </g>
-              <g fill="#404540">
-                <ellipse cx="352" cy="282" rx="5.5" ry="2.2" transform="rotate(-55 352 282)" />
-                <ellipse cx="346" cy="270" rx="5" ry="2" transform="rotate(-35 346 270)" />
-                <ellipse cx="371" cy="282" rx="5.5" ry="2.2" transform="rotate(60 371 282)" />
-                <ellipse cx="379" cy="266" rx="5" ry="2" transform="rotate(40 379 266)" />
-                <ellipse cx="362" cy="290" rx="5" ry="2" transform="rotate(-80 362 290)" />
-                <ellipse cx="361" cy="275" rx="4.5" ry="1.9" transform="rotate(80 361 275)" />
-              </g>
+              <path d="M356 356q-3-22 5-28v-12h6v12q8 6 5 28z" fill="#bf7650" stroke="#404540" stroke-width="1.2" />
               <!-- light falling from the lamp onto the sofa -->
               <g class="lamp-light">
                 <path d="M101 174h43l96 170H32z" fill="url(#lampCone)" />
@@ -160,12 +177,13 @@
           </figure>
           <!-- fabric swatches, like samples on a mood board: each re-upholsters the sofa -->
           <div class="hero__swatches" role="group" aria-label="Sofa fabric">
-            <button class="swatch swatch--ivory is-active" type="button" data-fabric="ivory" data-name="Ivory bouclé" aria-label="Ivory bouclé" aria-pressed="true"></button>
+            <button class="swatch swatch--ivory" type="button" data-fabric="ivory" data-name="Ivory bouclé" aria-label="Ivory bouclé" aria-pressed="false"></button>
             <button class="swatch swatch--taupe" type="button" data-fabric="taupe" data-name="Taupe linen" aria-label="Taupe linen" aria-pressed="false"></button>
-            <button class="swatch swatch--olive" type="button" data-fabric="olive" data-name="Olive velvet" aria-label="Olive velvet" aria-pressed="false"></button>
+            <button class="swatch swatch--olive is-active" type="button" data-fabric="olive" data-name="Olive velvet" aria-label="Olive velvet" aria-pressed="true"></button>
+            <button class="swatch swatch--terracotta" type="button" data-fabric="terracotta" data-name="Terracotta velvet" aria-label="Terracotta velvet" aria-pressed="false"></button>
             <button class="swatch swatch--bronze" type="button" data-fabric="bronze" data-name="Cognac leather" aria-label="Cognac leather" aria-pressed="false"></button>
           </div>
-          <p class="hero__hint"><span class="hero__fabric" aria-live="polite">Ivory bouclé</span> · Tap the lamp, or pick a fabric</p>
+          <p class="hero__hint"><span class="hero__fabric" aria-live="polite">Olive velvet</span> · Tap the lamp, or pick a fabric</p>
         </div>
       </div>
     </section>
@@ -605,7 +623,7 @@
     </div>
   </div>
 
-  <script src="config.js?v=29"></script>
-  <script src="script.js?v=29"></script>
+  <script src="config.js?v=30"></script>
+  <script src="script.js?v=30"></script>
 </body>
 </html>
