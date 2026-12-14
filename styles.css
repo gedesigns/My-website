@@ -246,6 +246,12 @@ body.menu-open main, body.menu-open footer { visibility: hidden; }
 /* three to a row; an unfinished last row sits in the middle */
 .projects__grid { --g: clamp(1rem, 2.4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); max-width: 1280px; margin: 0 auto; }
 .projects__grid > .project { flex: 0 0 calc((100% - 2 * var(--g)) / 3); min-width: 0; }
+/* a featured project spans the whole row; its before and after sit side by side */
+.projects__grid > .project--feature { flex-basis: 100%; }
+.project--feature .project__media { aspect-ratio: 16 / 7; }
+.project--feature .project__compare { grid-template-rows: none; grid-template-columns: 1fr 1fr; }
+.project--feature .project__compare figure + figure img { object-position: 50% 55%; }
+.project--feature .project__info h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
 .project { cursor: pointer; outline-offset: 6px; border-radius: var(--radius); }
 .project__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--stone); }
 .project__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
@@ -329,9 +335,9 @@ body.menu-open main, body.menu-open footer { visibility: hidden; }
 .reel blockquote { margin: 0; }
 
 /* Journal: Instagram carousel posts as story cards (same card as projects, four to a row) */
-.journal__grid { --g: clamp(1rem, 2vw, 1.6rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); max-width: 1280px; margin: 0 auto; }
-.journal__grid > .project { flex: 0 0 calc((100% - 3 * var(--g)) / 4); min-width: 0; }
-.journal__grid .project__info h3 { font-size: 1.25rem; line-height: 1.3; }
+.journal__grid { --g: clamp(1rem, 2.4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); max-width: 1280px; margin: 0 auto; }
+.journal__grid > .project { flex: 0 0 calc((100% - 2 * var(--g)) / 3); min-width: 0; }
+.journal__grid .project__info h3 { font-size: 1.4rem; line-height: 1.3; }
 
 /* Live Instagram feed: intro on the left, Instagram's profile embed (latest posts) on the right */
 .feed {
@@ -606,6 +612,12 @@ body.menu-open .progress { display: none; }
   .stats > div:hover { transform: translateY(-4px); box-shadow: 0 16px 30px -22px rgba(38, 42, 37, 0.55); }
 }
 
+@media (hover: hover) and (pointer: fine) and (min-width: 761px) {
+  .project--feature .project__compare { transition: grid-template-columns 0.7s var(--ease); }
+  .project--feature .project__compare:has(figure:first-child:hover) { grid-template-rows: none; grid-template-columns: 1.5fr 1fr; }
+  .project--feature .project__compare:has(figure:last-child:hover) { grid-template-rows: none; grid-template-columns: 1fr 1.5fr; }
+}
+
 /* ───────── Responsive ───────── */
 /* Compact menu for tablets and phones: the full link row no longer fits beside the logo */
 @media (max-width: 1080px) {
@@ -646,6 +658,10 @@ body.menu-open .progress { display: none; }
   .studio__img--b { width: 44%; }
   .studio__img--a figcaption { font-size: 1.05rem; padding: 2.5rem 1rem 0.9rem; }
   .projects__grid > .project { flex-basis: 100%; }
+  .project--feature .project__media { aspect-ratio: 4 / 5; }
+  .project--feature .project__compare { grid-template-columns: none; grid-template-rows: 1fr 1fr; }
+  .project--feature .project__compare figure + figure img { object-position: 50% 62%; }
+  .project--feature .project__info h3 { font-size: 1.5rem; }
   .journal__grid { --g: 0.9rem; row-gap: 1.2rem; }
   .journal__grid .project__info h3 { font-size: 1.05rem; }
   .journal__grid .project__info span { font-size: 0.68rem; padding: 0.15rem 0.6rem; }

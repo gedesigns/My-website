@@ -25,11 +25,13 @@ window.SITE = {
   //          add video: "assets/video/….mp4" to show a short clip instead (src is its still)
   // compare: { before, after } shows a before/after pair on the card instead of one photo
   // post:    optional link to the Instagram post, shown when the project is opened
+  // feature: true makes the project a wide card across the whole row (before/after side by side)
   projects: [
     {
       title: "Living Room Transformation",
       category: "Residential",
       year: "",
+      feature: true,
       post: "https://www.instagram.com/p/DdVsxpCjUu8/",
       compare: { before: "assets/img/projects/living-room-before.jpg", after: "assets/img/projects/living-room-after.jpg" },
       images: [

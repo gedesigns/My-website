@@ -41,7 +41,7 @@
       .map((p, i) => {
         const count = countOf(p, unit);
         return `
-      <article class="project reveal" tabindex="0" data-index="${i}" style="--d:${i % cols}">
+      <article class="project${p.feature ? " project--feature" : ""} reveal" tabindex="0" data-index="${i}" style="--d:${i % cols}">
         <div class="project__media">${coverOf(p, sizes)}${count ? `<span class="project__count">${count}</span>` : ""}</div>
         <div class="project__info">
           <span>${esc(meta(p))}</span>
@@ -116,7 +116,7 @@
     if (lastFocus) lastFocus.focus();
   };
   renderCards(document.getElementById("projectsGrid"), S.projects, "(max-width: 760px) calc(100vw - 40px), (max-width: 1280px) 31vw, 405px", "photos", 3);
-  renderCards(document.getElementById("journalGrid"), S.journal, "(max-width: 980px) calc(50vw - 30px), (max-width: 1280px) 23vw, 300px", "slides", 4);
+  renderCards(document.getElementById("journalGrid"), S.journal, "(max-width: 980px) calc(50vw - 30px), (max-width: 1280px) 31vw, 405px", "slides", 3);
   lbMedia.addEventListener("click", (e) => {
     const btn = e.target.closest(".lightbox__nav");
     if (btn) showPhoto(photoIndex + +btn.dataset.step);
