@@ -243,7 +243,9 @@ body.menu-open main, body.menu-open footer { visibility: hidden; }
 .band__quote { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.3; max-width: 900px; margin: 0 auto; color: var(--olive); }
 
 /* Projects: rounded cards with a category tag */
-.projects__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.4vw, 2rem); max-width: 1280px; margin: 0 auto; }
+/* three to a row; an unfinished last row sits in the middle */
+.projects__grid { --g: clamp(1rem, 2.4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); max-width: 1280px; margin: 0 auto; }
+.projects__grid > .project { flex: 0 0 calc((100% - 2 * var(--g)) / 3); min-width: 0; }
 .project { cursor: pointer; outline-offset: 6px; border-radius: var(--radius); }
 .project__media { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius); background: var(--stone); }
 .project__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.1s var(--ease); }
@@ -327,7 +329,8 @@ body.menu-open main, body.menu-open footer { visibility: hidden; }
 .reel blockquote { margin: 0; }
 
 /* Journal: Instagram carousel posts as story cards (same card as projects, four to a row) */
-.journal__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2vw, 1.6rem); max-width: 1280px; margin: 0 auto; }
+.journal__grid { --g: clamp(1rem, 2vw, 1.6rem); display: flex; flex-wrap: wrap; justify-content: center; gap: var(--g); max-width: 1280px; margin: 0 auto; }
+.journal__grid > .project { flex: 0 0 calc((100% - 3 * var(--g)) / 4); min-width: 0; }
 .journal__grid .project__info h3 { font-size: 1.25rem; line-height: 1.3; }
 
 /* Live Instagram feed: intro on the left, Instagram's profile embed (latest posts) on the right */
@@ -621,7 +624,7 @@ body.menu-open .progress { display: none; }
   .lightbox__inner { grid-template-columns: 1fr; }
   .lightbox__media { min-height: 240px; }
   .lightbox__media img, .lightbox__media video { max-height: 58vh; }
-  .journal__grid { grid-template-columns: repeat(2, 1fr); }
+  .journal__grid > .project { flex-basis: calc((100% - var(--g)) / 2); }
   .services__list, .process__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .step:nth-child(2n) .step__meta::after { right: 0; } /* two steps to a row: 02 and 04 run on to the end of their picture */
 }
@@ -642,8 +645,8 @@ body.menu-open .progress { display: none; }
   .btn:not(.btn--link) { padding: 0.95rem 1.5rem; }
   .studio__img--b { width: 44%; }
   .studio__img--a figcaption { font-size: 1.05rem; padding: 2.5rem 1rem 0.9rem; }
-  .projects__grid { grid-template-columns: 1fr; }
-  .journal__grid { gap: 1.2rem 0.9rem; }
+  .projects__grid > .project { flex-basis: 100%; }
+  .journal__grid { --g: 0.9rem; row-gap: 1.2rem; }
   .journal__grid .project__info h3 { font-size: 1.05rem; }
   .journal__grid .project__info span { font-size: 0.68rem; padding: 0.15rem 0.6rem; }
   .journal__grid .project__count { left: 0.6rem; top: 0.6rem; }

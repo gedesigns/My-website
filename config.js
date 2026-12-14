@@ -42,6 +42,22 @@ window.SITE = {
         "Swipe through the story of a space: before, in the making and, finally, the vision. An empty shell turned into a warm, layered living room with bespoke media joinery, open shelving and a soft neutral palette.",
     },
     {
+      title: "Behind the Transformation",
+      category: "Process",
+      year: "",
+      post: "https://www.instagram.com/p/DgE5rbPBEu-/",
+      image: "assets/img/projects/transformation-2-sm.jpg",
+      images: [
+        { src: "assets/img/projects/transformation-1.jpg", caption: "The balcony, finished — and during the works" },
+        { src: "assets/img/projects/transformation-2.jpg", caption: "The living room, finished — and as a bare shell" },
+        { src: "assets/img/projects/transformation-3.jpg", caption: "The kitchen island, finished — and its worktop being cut on site" },
+        { src: "assets/img/projects/transformation-4.jpg", caption: "The lounge, finished — and under scaffolding" },
+        { src: "assets/img/projects/transformation-5.jpg", caption: "The kitchen, finished — and the old one coming out" },
+      ],
+      description:
+        "The transformation you love comes with a process you don’t always see: each finished space, next to the work it took to get there.",
+    },
+    {
       title: "Pool Terrace",
       category: "Residential",
       year: "In progress",
@@ -113,6 +129,22 @@ window.SITE = {
   // tapping it opens every slide (images). Slides go in assets/img/journal/.
   journal: [
     {
+      title: "How to flirt with an interior designer",
+      category: "Studio life",
+      post: "https://www.instagram.com/p/DguGYvWTABO/",
+      image: "assets/img/journal/flirt-1-sm.jpg",
+      images: [1, 2, 3, 4, 5].map((n) => ({ src: `assets/img/journal/flirt-${n}.jpg` })),
+      description: "Consider this your little guide to an interior designer’s love language.",
+    },
+    {
+      title: "Before you renovate, read this",
+      category: "Guide",
+      post: "https://www.instagram.com/p/Df4Bsysy0ky/",
+      image: "assets/img/journal/renovate-1-sm.jpg",
+      images: [1, 2, 3, 4, 5].map((n) => ({ src: `assets/img/journal/renovate-${n}.jpg` })),
+      description: "Before the Pinterest boards become reality, let’s talk about what really matters: a solid plan, durability, timeless choices — and a little room to be surprised.",
+    },
+    {
       title: "How to lose a designer in 5 days",
       category: "Studio life",
       post: "https://www.instagram.com/p/DfEovqTEWkD/",
@@ -163,6 +195,9 @@ window.SITE = {
   // cover is optional (a 9:16 image in assets/img/); without it a branded tile is shown.
   // The row always ends with a "More reels on Instagram" tile linking to the profile's Reels tab.
   reels: [
+    { url: "https://www.instagram.com/p/DgcE3SQjTiU/", cover: "assets/img/reel-camera-roll.jpg", coverLarge: "assets/img/reel-camera-roll-lg.jpg", caption: "My camera roll: 90% unfinished walls and random corners" },
+    { url: "https://www.instagram.com/p/DgPTtmipONV/", cover: "assets/img/reel-showroom.jpg", coverLarge: "assets/img/reel-showroom-lg.jpg", caption: "An interior designer’s kind of shopping therapy" },
+    { url: "https://www.instagram.com/p/DfrUCJMAQdc/", cover: "assets/img/reel-day.jpg", coverLarge: "assets/img/reel-day-lg.jpg", caption: "A day through an interior designer’s eyes" },
     { url: "https://www.instagram.com/reel/DeygPFKp_uC/", cover: "assets/img/reel-1.jpg", coverLarge: "assets/img/reel-1-lg.jpg", caption: "Reading the room? More like reading the entire floor plan" },
     { url: "https://www.instagram.com/reel/DdI03QJxFqR/", cover: "assets/img/reel-2.jpg", coverLarge: "assets/img/reel-2-lg.jpg", caption: "Get to know your favourite interior designer, vol. 2" },
     { url: "https://www.instagram.com/reel/Dd_wZI7JTdQ/", cover: "assets/img/reel-3.jpg", coverLarge: "assets/img/reel-3-lg.jpg", caption: "5 renovation mistakes to avoid" },
@@ -173,9 +208,9 @@ window.SITE = {
   // The website shows your latest Instagram posts automatically (Instagram's official profile embed).
   // These tiles are only a backup, shown if Instagram can't load.
   feed: [
-    { image: "assets/img/feed-1.jpg", caption: "How to lose a designer in 5 days" },
-    { image: "assets/img/feed-2.jpg", caption: "Sorry I didn’t respond… I’ve been working" },
-    { image: "assets/img/feed-3.jpg", caption: "Kinda chic to be an interior designer" },
-    { image: "assets/img/feed-4.jpg", caption: "Kinda chic to judge interiors instead of people" },
+    { image: "assets/img/feed-1.jpg", caption: "How to flirt with an interior designer" },
+    { image: "assets/img/feed-2.jpg", caption: "My camera roll: 90% unfinished walls" },
+    { image: "assets/img/feed-3.jpg", caption: "An interior designer’s kind of shopping therapy" },
+    { image: "assets/img/feed-4.jpg", caption: "The process you don’t always see" },
   ],
 };
